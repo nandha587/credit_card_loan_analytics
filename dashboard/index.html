@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Spend & Loan Risk Analytics Console</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="glow-bg2"></div>
+
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-chart-line-up logo-icon"></i>
+            <div>
+                <h1>AURA FINANCIAL</h1>
+                <p>Credit Spend &amp; Loan Default Risk Intelligence</p>
+            </div>
+        </div>
+        <div class="system-status">
+            <span class="pulse-dot"></span>
+            <span>Production Analytics Console</span>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Sidebar Filters -->
+        <section class="filters-sidebar glass-panel">
+            <div class="section-title">
+                <i class="fa-solid fa-sliders"></i>
+                <h2>Interactive Filters</h2>
+            </div>
+            
+            <div class="filter-group">
+                <label for="filter-city">City Location</label>
+                <div class="select-wrapper">
+                    <select id="filter-city">
+                        <option value="All">All Cities</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="New York">New York</option>
+                        <option value="London">London</option>
+                        <option value="Tokyo">Tokyo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-gender">Customer Gender</label>
+                <div class="select-wrapper">
+                    <select id="filter-gender">
+                        <option value="All">All Genders</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Non-binary">Non-binary</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-income">Income Group</label>
+                <div class="select-wrapper">
+                    <select id="filter-income">
+                        <option value="All">All Income Levels</option>
+                        <option value="Low">Low (<$35k/yr)</option>
+                        <option value="Medium">Medium ($35k - $90k/yr)</option>
+                        <option value="High">High (>= $90k/yr)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="reset-filters" class="btn-primary">
+                <i class="fa-solid fa-rotate-left"></i> Reset Console Filters
+            </button>
+
+            <div class="model-badge-container">
+                <div class="model-badge">
+                    <div class="badge-header">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>ML Model Specs</span>
+                    </div>
+                    <div class="badge-body">
+                        <p><strong>Model:</strong> Random Forest Classifier</p>
+                        <p><strong>Accuracy:</strong> 88.7%</p>
+                        <p><strong>F1-Score:</strong> 85.3%</p>
+                        <div class="status-indicator-green">Trained &amp; Validated</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <section class="main-content">
+            <!-- KPI Section -->
+            <div class="kpi-grid">
+                <div class="kpi-card glass-panel count-up" id="kpi-total-spend">
+                    <div class="kpi-icon-container bg-blue">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Total Spend Volume</h3>
+                        <p class="kpi-val" id="val-total-spend">$0.00</p>
+                        <span class="kpi-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Portfolio-wide</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel" id="kpi-avg-trans">
+                    <div class="kpi-icon-container bg-purple">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Avg Transaction</h3>
+                        <p class="kpi-val" id="val-avg-trans">$0.00</p>
+                        <span class="kpi-trend trend-stable"><i class="fa-solid fa-equals"></i> Per swipe</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel" id="kpi-revenue">
+                    <div class="kpi-icon-container bg-emerald">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Estimated Bank Revenue</h3>
+                        <p class="kpi-val" id="val-revenue">$0.00</p>
+                        <span class="kpi-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Interest + Fees</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel" id="kpi-default-rate">
+                    <div class="kpi-icon-container bg-red">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Loan Default Rate</h3>
+                        <p class="kpi-val" id="val-default-rate">0.00%</p>
+                        <span class="kpi-trend trend-down" id="val-default-trend"><i class="fa-solid fa-shield-halved"></i> Active risk profile</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section Grid 1 -->
+            <div class="charts-row">
+                <!-- Monthly Spending Trend Line -->
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h3>Monthly Spending Trend</h3>
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Category Spending Horizontal Bar -->
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h3>Spending Distribution by Category</h3>
+                        <i class="fa-solid fa-chart-bar"></i>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="categorySpendingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section Grid 2 -->
+            <div class="charts-row">
+                <!-- Spender Segmentation Donut -->
+                <div class="chart-container glass-panel pct-35">
+                    <div class="chart-header">
+                        <h3>Spender Segmentation</h3>
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="segmentationChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Default Rate by Credit Score Bar -->
+                <div class="chart-container glass-panel pct-65">
+                    <div class="chart-header">
+                        <h3>Default Rate by Credit Score Bracket</h3>
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="defaultByScoreChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Heatmap / Details Matrix -->
+            <div class="charts-row">
+                <div class="chart-container glass-panel width-100">
+                    <div class="chart-header">
+                        <h3>Risk Heatmap: Loan Default Rate Matrix (%)</h3>
+                        <i class="fa-solid fa-table-cells-large"></i>
+                    </div>
+                    <div class="heatmap-container">
+                        <table class="heatmap-table">
+                            <thead>
+                                <tr>
+                                    <th>Income vs Credit Score</th>
+                                    <th>Poor (&lt;600)</th>
+                                    <th>Fair (600-679)</th>
+                                    <th>Good (680-749)</th>
+                                    <th>Excellent (&gt;=750)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="heatmap-body">
+                                <!-- Generated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Machine Learning Simulator Sandbox -->
+            <div class="ml-sandbox glass-panel">
+                <div class="sandbox-header">
+                    <div class="sandbox-title">
+                        <i class="fa-solid fa-robot"></i>
+                        <div>
+                            <h2>Real-Time Credit Default Risk Simulator</h2>
+                            <p>Adjust inputs to execute real-time model inference and evaluate financial risk profile.</p>
+                        </div>
+                    </div>
+                    <div class="api-toggle">
+                        <span class="api-label"><i class="fa-solid fa-network-wired"></i> Remote ML API:</span>
+                        <span id="api-status" class="api-status-disconnected">Offline (Local Sim Enabled)</span>
+                    </div>
+                </div>
+
+                <div class="sandbox-grid">
+                    <!-- Sliders & Inputs -->
+                    <div class="sandbox-inputs">
+                        <div class="input-card">
+                            <div class="input-label-container">
+                                <label for="sim-income"><i class="fa-solid fa-money-bill-wave"></i> Annual Income</label>
+                                <span class="input-val-display" id="sim-income-val">$75,000</span>
+                            </div>
+                            <input type="range" id="sim-income" min="15000" max="250000" step="5000" value="75000">
+                        </div>
+
+                        <div class="input-card">
+                            <div class="input-label-container">
+                                <label for="sim-credit-score"><i class="fa-solid fa-gauge-high"></i> Credit Score</label>
+                                <span class="input-val-display" id="sim-credit-score-val">710</span>
+                            </div>
+                            <input type="range" id="sim-credit-score" min="300" max="850" step="5" value="710">
+                        </div>
+
+                        <div class="input-card">
+                            <div class="input-label-container">
+                                <label for="sim-loan-amount"><i class="fa-solid fa-hand-holding-dollar"></i> Proposed Loan Amount</label>
+                                <span class="input-val-display" id="sim-loan-amount-val">$30,000</span>
+                            </div>
+                            <input type="range" id="sim-loan-amount" min="5000" max="200000" step="2500" value="30000">
+                        </div>
+
+                        <div class="input-card">
+                            <div class="input-label-container">
+                                <label for="sim-existing-loans"><i class="fa-solid fa-list-check"></i> Existing Active Loans</label>
+                                <span class="input-val-display" id="sim-existing-loans-val">1</span>
+                            </div>
+                            <input type="range" id="sim-existing-loans" min="0" max="5" step="1" value="1">
+                        </div>
+                    </div>
+
+                    <!-- Predictions Gauge & Report -->
+                    <div class="sandbox-results">
+                        <div class="gauge-box">
+                            <div class="gauge-chart-container">
+                                <div class="gauge-center">
+                                    <h4 id="risk-percentage">0.0%</h4>
+                                    <p>Default Prob</p>
+                                </div>
+                                <div class="gauge-ring" id="risk-gauge-ring"></div>
+                            </div>
+                            <div class="risk-badge" id="risk-rating">Calculating...</div>
+                        </div>
+
+                        <div class="report-box">
+                            <h3><i class="fa-solid fa-clipboard-list"></i> Underwriting Assessment</h3>
+                            <div class="assessment-details">
+                                <div class="assessment-item">
+                                    <span>Debt-to-Income (DTI):</span>
+                                    <strong id="sim-dti-calc">0.0%</strong>
+                                </div>
+                                <div class="assessment-item">
+                                    <span>Risk Class:</span>
+                                    <strong id="sim-risk-class">-</strong>
+                                </div>
+                                <div class="assessment-item">
+                                    <span>Decision:</span>
+                                    <strong id="sim-decision">-</strong>
+                                </div>
+                            </div>
+                            <div class="recommendation-box" id="sim-recommendation">
+                                Load indicators...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Aura Financial Operations. Designed for Resume Portfolio Showcase.</p>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
